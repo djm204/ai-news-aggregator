@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "totalResults": 2,
+  "articles": [
+    {
+      "source": {"id": "techcrunch", "name": "TechCrunch"},
+      "title": "AI Startup Raises $100M for Autonomous Coding",
+      "url": "https://techcrunch.com/2026/03/25/ai-startup-coding/",
+      "description": "A new AI startup has raised $100 million to build autonomous coding agents.",
+      "publishedAt": "2026-03-25T10:00:00Z",
+      "urlToImage": "https://techcrunch.com/img/ai-coding.jpg"
+    },
+    {
+      "source": {"id": null, "name": "Unknown"},
+      "title": "[Removed]",
+      "url": "https://removed.example.com",
+      "description": null,
+      "publishedAt": null,
+      "urlToImage": null
+    }
+  ]
+}

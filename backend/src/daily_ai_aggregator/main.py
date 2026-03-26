@@ -11,10 +11,39 @@ from fastapi.staticfiles import StaticFiles
 
 from daily_ai_aggregator.config import Settings
 from daily_ai_aggregator.feeds import RSS_FEEDS
+from daily_ai_aggregator.notifications.slack import KeywordWatcher, SlackNotifier
 from daily_ai_aggregator.routes import articles, health
 from daily_ai_aggregator.services.aggregator import Aggregator
 from daily_ai_aggregator.services.cache import ArticleCache
+from daily_ai_aggregator.sources.base import SourceAdapter
+from daily_ai_aggregator.sources.hackernews import HackerNewsSource
+from daily_ai_aggregator.sources.newsapi import NewsAPISource
+from daily_ai_aggregator.sources.reddit import RedditSource
 from daily_ai_aggregator.sources.rss import RSSSource
+
+logger = logging.getLogger(__name__)
+
+
+def _build_sources(settings: Settings) -> list[SourceAdapter]:
+    sources: list[SourceAdapter] = []
+
+    # RSS feeds (always enabled)
+    for feed in RSS_FEEDS:
+        sources.append(RSSSource(feed))
+
+    # Hacker News (always enabled, free API)
+    sources.append(HackerNewsSource())
+
+    # Reddit (always enabled, public JSON endpoint)
+    sources.append(RedditSource("MachineLearning"))
+    sources.append(RedditSource("LocalLLaMA"))
+
+    # NewsAPI (optional, requires API key)
+    if settings.newsapi_key:
+        sources.append(NewsAPISource(settings.newsapi_key))
+        logger.info("NewsAPI source enabled")
+
+    return sources
 
 
 @asynccontextmanager
@@ -23,8 +52,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logging.basicConfig(level=settings.log_level)
 
     cache = ArticleCache(ttl_seconds=settings.cache_ttl_seconds)
-
-    sources = [RSSSource(feed) for feed in RSS_FEEDS]
+    sources = _build_sources(settings)
 
     aggregator = Aggregator(
         sources=sources,
@@ -38,6 +66,22 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.aggregator = aggregator
     app.state.cache = cache
 
+    # Optional Slack notifications
+    keyword_watcher = None
+    if settings.slack_webhook_url and settings.slack_keywords:
+        notifier = SlackNotifier(
+            webhook_url=settings.slack_webhook_url,
+            channel=settings.slack_channel,
+        )
+        keyword_watcher = KeywordWatcher(
+            notifier=notifier,
+            keywords=settings.slack_keywords,
+        )
+        logger.info(
+            "Slack keyword watcher enabled for: %s",
+            ", ".join(settings.slack_keywords),
+        )
+
     async with httpx.AsyncClient(
         follow_redirects=True,
         timeout=httpx.Timeout(settings.fetch_timeout_seconds),
@@ -46,6 +90,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.http_client = client
         # Initial fetch
         await aggregator.refresh(client)
+
+        # Check for keyword matches after initial fetch
+        if keyword_watcher:
+            all_articles = cache.get_all()
+            matches = keyword_watcher.check(all_articles)
+            if matches:
+                await keyword_watcher.notify_matches(matches, client)
+
         yield
 
 

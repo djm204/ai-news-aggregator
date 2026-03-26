@@ -17,3 +17,8 @@ class Settings(BaseSettings):
     reddit_client_id: str | None = None
     reddit_client_secret: str | None = None
     static_files_dir: str | None = None
+
+    # Slack notifications
+    slack_webhook_url: str | None = None
+    slack_channel: str | None = None
+    slack_keywords: list[str] = []

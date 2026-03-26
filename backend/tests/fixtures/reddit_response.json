@@ -1,0 +1,41 @@
+{
+  "data": {
+    "children": [
+      {
+        "data": {
+          "title": "New paper: Scaling Laws for LLM Training",
+          "url": "https://arxiv.org/abs/2026.12345",
+          "permalink": "/r/MachineLearning/comments/abc123/new_paper/",
+          "score": 256,
+          "num_comments": 45,
+          "created_utc": 1774560000,
+          "selftext": "",
+          "stickied": false
+        }
+      },
+      {
+        "data": {
+          "title": "Weekly Discussion Thread",
+          "url": "https://www.reddit.com/r/MachineLearning/comments/xyz/weekly/",
+          "permalink": "/r/MachineLearning/comments/xyz/weekly/",
+          "score": 10,
+          "num_comments": 200,
+          "created_utc": 1774500000,
+          "selftext": "Share your thoughts and projects.",
+          "stickied": true
+        }
+      },
+      {
+        "data": {
+          "title": "My experience fine-tuning Llama 3 on custom data",
+          "url": "",
+          "permalink": "/r/MachineLearning/comments/def456/my_experience/",
+          "score": 89,
+          "num_comments": 23,
+          "created_utc": 1774540000,
+          "selftext": "I spent the last week fine-tuning Llama 3 on my custom dataset. Here are my findings and tips for getting better results."
+        }
+      }
+    ]
+  }
+}
