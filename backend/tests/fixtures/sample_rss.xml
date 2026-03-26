@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Test AI News</title>
+    <link>https://example.com</link>
+    <description>Test feed</description>
+    <item>
+      <title>OpenAI Releases GPT-5</title>
+      <link>https://example.com/gpt5</link>
+      <pubDate>Wed, 25 Mar 2026 10:00:00 GMT</pubDate>
+      <description>OpenAI has released GPT-5 with major improvements in reasoning.</description>
+    </item>
+    <item>
+      <title>Google DeepMind Achieves Breakthrough</title>
+      <link>https://example.com/deepmind</link>
+      <pubDate>Tue, 24 Mar 2026 14:30:00 GMT</pubDate>
+      <description>&lt;p&gt;DeepMind announces a breakthrough in &lt;b&gt;protein folding&lt;/b&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title></title>
+      <link></link>
+      <description>Entry with no title or link should be skipped</description>
+    </item>
+  </channel>
+</rss>
