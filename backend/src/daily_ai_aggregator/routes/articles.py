@@ -12,7 +12,7 @@ router = APIRouter()
 
 
 def get_aggregator() -> Aggregator:
-    raise RuntimeError("Aggregator dependency not configured")
+    raise RuntimeError("Aggregator dependency not configured — use app.dependency_overrides")
 
 
 @router.get("/api/articles")

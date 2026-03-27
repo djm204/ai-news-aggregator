@@ -56,8 +56,8 @@ def app_with_data():
     aggregator = Aggregator(sources=[], cache=cache)
 
     app = FastAPI()
-    articles.get_aggregator = lambda: aggregator  # type: ignore[assignment]
     app.include_router(articles.router)
+    app.dependency_overrides[articles.get_aggregator] = lambda: aggregator
 
     from daily_ai_aggregator.routes import health
 

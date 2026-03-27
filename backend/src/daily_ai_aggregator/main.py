@@ -61,8 +61,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         max_concurrent=settings.max_concurrent_fetches,
     )
 
-    # Wire up dependency
-    articles.get_aggregator = lambda: aggregator  # type: ignore[assignment]
+    # Wire up dependency via FastAPI's override mechanism
+    app.dependency_overrides[articles.get_aggregator] = lambda: aggregator
     app.state.aggregator = aggregator
     app.state.cache = cache
 
