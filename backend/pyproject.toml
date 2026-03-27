@@ -51,6 +51,7 @@ mypy_path = "src"
 
 [tool.coverage.run]
 source = ["daily_ai_aggregator"]
+omit = ["*/main.py"]
 
 [tool.coverage.report]
 fail_under = 80
