@@ -76,6 +76,37 @@
   box-shadow: var(--focus-ring);
 }
 
+/* Refresh button */
+.refresh-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius);
+  color: var(--color-text-secondary);
+  transition: background-color var(--duration-fast) var(--easing),
+              color var(--duration-fast) var(--easing);
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-primary);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.refresh-icon {
+  display: block;
+}
+
+.refresh-spinning {
+  animation: spin 0.8s linear infinite;
+}
+
 /* Theme toggle */
 .theme-toggle {
   min-width: 44px;

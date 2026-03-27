@@ -11,7 +11,7 @@ export function Feed() {
   const [query, setQuery] = useState('')
   const { isRead, markAsRead } = useReadArticles()
 
-  const { articles, loading, error } = useArticles({
+  const { articles, loading, error, refresh } = useArticles({
     category: category ?? undefined,
     query: query || undefined,
   })
@@ -25,7 +25,7 @@ export function Feed() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <Header onSearch={handleSearch} />
+      <Header onSearch={handleSearch} onRefresh={refresh} loading={loading} />
       <SourceFilter
         activeCategory={category}
         onCategoryChange={setCategory}

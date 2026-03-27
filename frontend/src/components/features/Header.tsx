@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 
 interface HeaderProps {
   onSearch: (query: string) => void
+  onRefresh: () => void
+  loading?: boolean
 }
 
-export function Header({ onSearch }: HeaderProps) {
+export function Header({ onSearch, onRefresh, loading }: HeaderProps) {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window === 'undefined') return 'light'
     return document.documentElement.getAttribute('data-theme') as 'light' | 'dark' || 'light'
@@ -36,6 +38,29 @@ export function Header({ onSearch }: HeaderProps) {
           onChange={(e) => setSearchValue(e.target.value)}
           aria-label="Search articles"
         />
+        <button
+          className="refresh-btn"
+          onClick={onRefresh}
+          disabled={loading}
+          aria-label="Refresh articles"
+        >
+          <svg
+            className={`refresh-icon${loading ? ' refresh-spinning' : ''}`}
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+          </svg>
+        </button>
         <button
           className="theme-toggle"
           onClick={toggleTheme}
