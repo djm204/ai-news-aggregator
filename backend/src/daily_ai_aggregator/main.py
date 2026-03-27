@@ -88,6 +88,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         headers={"User-Agent": "DailyAIAggregator/0.1 (news aggregator)"},
     ) as client:
         app.state.http_client = client
+        app.dependency_overrides[articles.get_http_client] = lambda: client
         # Initial fetch
         await aggregator.refresh(client)
 
@@ -115,7 +116,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST"],
         allow_headers=["*"],
     )
 

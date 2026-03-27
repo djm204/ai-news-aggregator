@@ -27,6 +27,13 @@ export async function fetchArticles(params: FetchArticlesParams = {}): Promise<A
   return response.json()
 }
 
+export async function refreshArticles(): Promise<void> {
+  const response = await fetch('/api/refresh', { method: 'POST' })
+  if (!response.ok) {
+    throw new Error(`Failed to refresh: ${response.status}`)
+  }
+}
+
 export async function fetchSources(): Promise<SourceInfo[]> {
   const response = await fetch('/api/sources')
   if (!response.ok) {

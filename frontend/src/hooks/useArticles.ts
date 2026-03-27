@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Article } from '../types/article'
-import { fetchArticles } from '../lib/api'
+import { fetchArticles, refreshArticles } from '../lib/api'
 
 interface UseArticlesOptions {
   source?: string
@@ -27,7 +27,8 @@ export function useArticles(options: UseArticlesOptions = {}): UseArticlesResult
   const [error, setError] = useState<string | null>(null)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (showLoading = false) => {
+    if (showLoading) setLoading(true)
     try {
       const data = await fetchArticles({ source, category, q: query })
       setArticles(data.articles)
@@ -41,15 +42,26 @@ export function useArticles(options: UseArticlesOptions = {}): UseArticlesResult
     }
   }, [source, category, query])
 
+  const refresh = useCallback(async () => {
+    setLoading(true)
+    try {
+      await refreshArticles()
+    } catch {
+      // Backend refresh failed — still try to load cached data
+    }
+    await load(false)
+    setLoading(false)
+  }, [load])
+
   useEffect(() => {
     setLoading(true)
-    load()
+    load(false)
 
-    intervalRef.current = setInterval(load, pollInterval)
+    intervalRef.current = setInterval(() => load(false), pollInterval)
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
   }, [load, pollInterval])
 
-  return { articles, total, sources, loading, error, refresh: load }
+  return { articles, total, sources, loading, error, refresh }
 }

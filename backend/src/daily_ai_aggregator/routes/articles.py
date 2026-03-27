@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import Annotated
+from typing import Annotated, Any
 
+import httpx
 from fastapi import APIRouter, Depends, Query
 
 from daily_ai_aggregator.models import ArticleResponse, ArticlesResponse
@@ -13,6 +14,10 @@ router = APIRouter()
 
 def get_aggregator() -> Aggregator:
     raise RuntimeError("Aggregator dependency not configured — use app.dependency_overrides")
+
+
+def get_http_client() -> httpx.AsyncClient:
+    raise RuntimeError("HTTP client dependency not configured — use app.dependency_overrides")
 
 
 @router.get("/api/articles")
@@ -35,6 +40,15 @@ async def list_articles(
         sources=[str(s) for s in all_sources],
         last_updated=datetime.fromtimestamp(last_updated, tz=UTC) if last_updated else None,
     )
+
+
+@router.post("/api/refresh")
+async def refresh_articles(
+    aggregator: Annotated[Aggregator, Depends(get_aggregator)],
+    client: Annotated[httpx.AsyncClient, Depends(get_http_client)],
+) -> dict[str, Any]:
+    await aggregator.refresh(client)
+    return {"status": "ok", "articles": len(aggregator._cache.get_all())}
 
 
 @router.get("/api/sources")
