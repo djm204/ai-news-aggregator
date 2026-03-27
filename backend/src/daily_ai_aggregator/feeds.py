@@ -47,7 +47,7 @@ RSS_FEEDS: list[FeedConfig] = [
         category=SourceCategory.BLOG,
     ),
     FeedConfig(
-        url="https://www.anthropic.com/rss.xml",
+        url="https://www.anthropic.com/feed.xml",
         name="Anthropic Blog",
         category=SourceCategory.BLOG,
     ),
@@ -57,7 +57,7 @@ RSS_FEEDS: list[FeedConfig] = [
         category=SourceCategory.BLOG,
     ),
     FeedConfig(
-        url="https://ai.meta.com/blog/rss/",
+        url="https://about.fb.com/news/category/ai/feed/",
         name="Meta AI Blog",
         category=SourceCategory.BLOG,
     ),
