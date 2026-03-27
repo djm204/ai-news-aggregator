@@ -4,16 +4,23 @@ import { Badge, PaywallBadge, ScoreBadge } from './Badge'
 
 interface CardProps {
   article: Article
+  isRead?: boolean
+  onRead?: (id: string) => void
 }
 
-export function Card({ article }: CardProps) {
+export function Card({ article, isRead = false, onRead }: CardProps) {
+  const handleClick = () => {
+    onRead?.(article.id)
+  }
+
   return (
     <a
       href={article.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="card"
-      aria-label={`${article.title} — ${article.source}${article.is_paywalled ? ' (paid)' : ''}`}
+      className={`card${isRead ? ' card-read' : ''}`}
+      aria-label={`${article.title} — ${article.source}${article.is_paywalled ? ' (paid)' : ''}${isRead ? ' (read)' : ''}`}
+      onClick={handleClick}
     >
       <div className="card-body">
         <div className="card-meta">
@@ -22,6 +29,7 @@ export function Card({ article }: CardProps) {
           {article.score != null && article.score > 0 && (
             <ScoreBadge score={article.score} />
           )}
+          {isRead && <span className="badge badge-read">Read</span>}
           <span className="card-time">
             {formatRelativeTime(article.published_at)}
           </span>

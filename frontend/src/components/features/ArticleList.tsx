@@ -6,9 +6,11 @@ interface ArticleListProps {
   articles: Article[]
   loading: boolean
   error: string | null
+  isRead?: (id: string) => boolean
+  onRead?: (id: string) => void
 }
 
-export function ArticleList({ articles, loading, error }: ArticleListProps) {
+export function ArticleList({ articles, loading, error, isRead, onRead }: ArticleListProps) {
   if (loading && articles.length === 0) {
     return <Spinner />
   }
@@ -32,7 +34,12 @@ export function ArticleList({ articles, loading, error }: ArticleListProps) {
   return (
     <div className="article-grid" role="feed" aria-label="AI news articles">
       {articles.map((article) => (
-        <Card key={article.id} article={article} />
+        <Card
+          key={article.id}
+          article={article}
+          isRead={isRead?.(article.id)}
+          onRead={onRead}
+        />
       ))}
     </div>
   )

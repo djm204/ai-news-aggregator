@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import type { SourceCategory } from '../types/article'
 import { useArticles } from '../hooks/useArticles'
+import { useReadArticles } from '../hooks/useReadArticles'
 import { Header } from '../components/features/Header'
 import { SourceFilter } from '../components/features/SourceFilter'
 import { ArticleList } from '../components/features/ArticleList'
@@ -8,6 +9,7 @@ import { ArticleList } from '../components/features/ArticleList'
 export function Feed() {
   const [category, setCategory] = useState<SourceCategory | null>(null)
   const [query, setQuery] = useState('')
+  const { isRead, markAsRead } = useReadArticles()
 
   const { articles, loading, error } = useArticles({
     category: category ?? undefined,
@@ -33,6 +35,8 @@ export function Feed() {
           articles={articles}
           loading={loading}
           error={error}
+          isRead={isRead}
+          onRead={markAsRead}
         />
       </main>
     </>

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Card } from './Card'
 import type { Article } from '../../types/article'
@@ -55,5 +55,24 @@ describe('Card', () => {
     const scoredArticle: Article = { ...mockArticle, score: 42 }
     render(<Card article={scoredArticle} />)
     expect(screen.getByText('42 pts')).toBeInTheDocument()
+  })
+
+  it('shows read badge when marked as read', () => {
+    render(<Card article={mockArticle} isRead={true} />)
+    expect(screen.getByText('Read')).toBeInTheDocument()
+    const link = screen.getByRole('link')
+    expect(link.className).toContain('card-read')
+  })
+
+  it('does not show read badge for unread articles', () => {
+    render(<Card article={mockArticle} isRead={false} />)
+    expect(screen.queryByText('Read')).not.toBeInTheDocument()
+  })
+
+  it('calls onRead when clicked', () => {
+    const onRead = vi.fn()
+    render(<Card article={mockArticle} onRead={onRead} />)
+    screen.getByRole('link').click()
+    expect(onRead).toHaveBeenCalledWith('test-123')
   })
 })
